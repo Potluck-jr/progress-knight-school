@@ -183,17 +183,17 @@ test('offers a classic save alongside a current save that predates tracking', ()
 
 test('ticks retain job and skill XP, promotion, shop expense and bankruptcy order', () => {
     let state = tick(newGame());
-    assert.equal(state.life.days, 5110.2);
-    assert.equal(trainingFor(state, 'Beggar').xp, 2);
-    assert.equal(trainingFor(state, 'Concentration').xp, 2);
-    assert.equal(state.life.coins, 1);
+    assert.equal(state.life.days, 5112);
+    assert.equal(trainingFor(state, 'Beggar').xp, 20);
+    assert.equal(trainingFor(state, 'Concentration').xp, 20);
+    assert.equal(state.life.coins, 10);
     state.life.training.Beggar = { level: 10, xp: 0 };
     state.life.items = ['Book'];
     state = tick(state, { autoPromote: true, autoLearn: true, autoSkill: 'Strength' });
     assert.equal(state.life.job, 'Farmer');
     assert.equal(state.life.skill, 'Strength');
-    assert.equal(trainingFor(state, 'Farmer').xp, 2);
-    assert.equal(trainingFor(state, 'Strength').xp, 3);
+    assert.equal(trainingFor(state, 'Farmer').xp, 20);
+    assert.equal(trainingFor(state, 'Strength').xp, 30);
     state.life.coins = 0;
     state.life.property = 'Grand palace';
     state = tick(state);

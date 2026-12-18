@@ -128,7 +128,7 @@ function nextJob(state: GameState) {
 
 function speed(state: GameState) {
     return state.settings.paused || state.life.days >= lifespan(state) ? 0 :
-        4 * (state.settings.timeWarp ? timeWarpMultiplier(state) : 1);
+        40 * (state.settings.timeWarp ? timeWarpMultiplier(state) : 1);
 }
 
 function train(state: GameState, id: TaskId, rate: number) {
