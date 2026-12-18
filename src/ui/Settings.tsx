@@ -4,11 +4,13 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Clipboard, Download, FileUp, Moon, Trash2 } from 'lucide-react';
 import { useRef, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import discord from '../assets/discord.svg';
+import { gameSpeeds } from '../game/state.ts';
 import type { GameView } from '../game/useGame.ts';
 
 interface SettingsProps {
@@ -113,6 +115,26 @@ export function Settings({ game, dark, onDarkChange, onReturnToJobs }: SettingsP
                         {feedback.text}
                     </p>}
                 </form>
+            </li>
+            <li>
+                <h2 id="game-speed-heading">Game speed</h2>
+                <p id="game-speed-description" className="mb-3 text-sm text-muted-foreground">
+                    Multiplies how fast days pass. Time warping stacks on top of this.
+                </p>
+                <RadioGroup aria-labelledby="game-speed-heading" aria-describedby="game-speed-description"
+                    value={String(game.state.settings.gameSpeed)} className="flex flex-wrap gap-2"
+                    onValueChange={(value) => {
+                        const speed = gameSpeeds.find((option) => String(option) === value);
+                        if (speed) game.setGameSpeed(speed);
+                    }}>
+                    {gameSpeeds.map((speed) => (
+                        <label key={speed} htmlFor={'game-speed-' + speed}
+                            className="inline-flex h-10 min-w-16 cursor-pointer items-center justify-center gap-2 rounded-md border border-input px-3 text-sm font-medium tabular-nums transition-colors hover:bg-accent has-data-[state=checked]:border-primary has-data-[state=checked]:bg-primary/10">
+                            <RadioGroupItem value={String(speed)} id={'game-speed-' + speed} />
+                            {speed}x
+                        </label>
+                    ))}
+                </RadioGroup>
             </li>
             <li>
                 <h2>Appearance</h2>

@@ -58,7 +58,7 @@ test('migrates original exports, preserving progress and dropping static metadat
     });
     assert.equal(migrated.legacy.evil, legacy.evil);
     assert.deepEqual(migrated.legacy.rebirths, { eye: legacy.rebirthOneCount, evil: legacy.rebirthTwoCount });
-    assert.deepEqual(migrated.settings, { paused: legacy.paused, timeWarp: legacy.timeWarpingEnabled });
+    assert.deepEqual(migrated.settings, { paused: legacy.paused, timeWarp: legacy.timeWarpingEnabled, gameSpeed: 10 });
     assert.deepEqual(migrated.unlocked, { Shop: true, Automation: true, 'Quick task display': true, Knight: true });
     assert.deepEqual(importSave(exportSave(migrated)), migrated);
     const serialized = atob(exportSave(migrated));
@@ -279,7 +279,7 @@ test('version 1 saves upgrade in place with sparse current training and separate
     assert.deepEqual(deserializeSave(upgraded), save);
     assert.deepEqual(save.life.training, { Knight: { level: 19, xp: 121.25 } });
     assert.deepEqual(save.legacy.bestLevels, { Knight: 37 });
-    assert.deepEqual(save.settings, { paused: true, timeWarp: false });
+    assert.deepEqual(save.settings, { paused: true, timeWarp: false, gameSpeed: 10 });
     assert.equal(save.life.days, versionOne.days);
     assert.equal(save.life.coins, versionOne.coins);
 });

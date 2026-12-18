@@ -1,5 +1,5 @@
 import { currentId, equipmentIds, jobIds, previousId, propertyIds, requirementIds, requirements, skillIds, taskIds } from './catalog.ts';
-import type { GameState } from './state.ts';
+import { DEFAULT_GAME_SPEED, gameSpeeds, type GameState } from './state.ts';
 
 export const SAVE_VERSION = 2;
 
@@ -133,6 +133,9 @@ function decodeProgress(progress: unknown): GameState {
         settings: {
             paused: boolean(settings.paused, 'pause'),
             timeWarp: boolean(settings.timeWarp, 'time warp'),
+            gameSpeed: settings.gameSpeed === undefined
+                ? DEFAULT_GAME_SPEED
+                : gameSpeeds.find((speed) => speed === settings.gameSpeed) ?? invalid('game speed'),
         },
         unlocked: {},
     };

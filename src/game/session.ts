@@ -1,7 +1,7 @@
 import type { JobId, MiscId, PropertyId, SkillId } from './catalog.ts';
 import { createClock, startBrowserClock } from './clock.ts';
 import { lifespan, meetsRequirement, nextAutoSkill, rebirth, tick, TICK_MS, updateUnlocks } from './engine.ts';
-import { newGame, type GameState } from './state.ts';
+import { newGame, type GameSpeed, type GameState } from './state.ts';
 import { exportSave, importSave } from './save.ts';
 import { openSave, type LegacyUpdate, type SaveStorage } from './storage.ts';
 
@@ -130,6 +130,7 @@ export function createGameSession(storage: SaveStorage, now = () => performance.
         selectProperty: (id: PropertyId) => change((state) => ({ ...state, life: { ...state.life, property: id } })),
         togglePause: () => change((state) => ({ ...state, settings: { ...state.settings, paused: !state.settings.paused } })),
         toggleWarp: () => change((state) => ({ ...state, settings: { ...state.settings, timeWarp: !state.settings.timeWarp } })),
+        setGameSpeed: (gameSpeed: GameSpeed) => change((state) => ({ ...state, settings: { ...state.settings, gameSpeed } })),
         toggleMisc: (id: MiscId) => change((state) => ({
             ...state,
             life: {

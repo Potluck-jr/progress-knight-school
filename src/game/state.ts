@@ -23,10 +23,14 @@ interface Legacy {
     bestLevels: Partial<Record<TaskId, number>>;
 }
 
+export const gameSpeeds = [1, 2, 5, 10, 20] as const;
+export type GameSpeed = (typeof gameSpeeds)[number];
+export const DEFAULT_GAME_SPEED: GameSpeed = 10;
+
 export interface GameState {
     life: Life;
     legacy: Legacy;
-    settings: { paused: boolean; timeWarp: boolean };
+    settings: { paused: boolean; timeWarp: boolean; gameSpeed: GameSpeed };
     unlocked: Partial<Record<RequirementId, true>>;
 }
 
@@ -52,7 +56,7 @@ export function newGame(): GameState {
             training: {},
         },
         legacy: { evil: 0, rebirths: { eye: 0, evil: 0 }, bestLevels: {} },
-        settings: { paused: false, timeWarp: true },
+        settings: { paused: false, timeWarp: true, gameSpeed: DEFAULT_GAME_SPEED },
         unlocked: {},
     };
 }
