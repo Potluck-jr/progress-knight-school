@@ -6,6 +6,9 @@ import { defineConfig } from 'vite';
 export default defineConfig({
     base: './',
     plugins: [react(), tailwindcss()],
+    server: {
+        allowedHosts: ['sb-62lqdeowxf7t.vercel.run'],
+    },
     resolve: {
         alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
